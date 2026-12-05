@@ -1,0 +1,60 @@
+{
+  "scenario": "burn_1pct_fima",
+  "chain_file": "D:\\work data\\codes\\daratha\\chain_endfb71_pwr.xml",
+  "integrator": "cecm",
+  "rated_power_MWt": 32.0,
+  "segments": [
+    {
+      "event": 1,
+      "label": "30 MW to 1 percent FIMA",
+      "t0": 0.0,
+      "t1": 690.0,
+      "power_MWt": 30.0,
+      "n_steps": 3
+    }
+  ],
+  "intervals": [
+    {
+      "t0": 0.0,
+      "t1": 230.0,
+      "dt": 230.0,
+      "power_MWt": 30.0,
+      "event": 1,
+      "label": "30 MW to 1 percent FIMA"
+    },
+    {
+      "t0": 230.0,
+      "t1": 460.0,
+      "dt": 230.0,
+      "power_MWt": 30.0,
+      "event": 1,
+      "label": "30 MW to 1 percent FIMA"
+    },
+    {
+      "t0": 460.0,
+      "t1": 690.0,
+      "dt": 230.0,
+      "power_MWt": 30.0,
+      "event": 1,
+      "label": "30 MW to 1 percent FIMA"
+    }
+  ],
+  "report_times": [
+    0.0,
+    230.0,
+    460.0,
+    690.0
+  ],
+  "materials": [
+    {
+      "id": "1",
+      "name": "UO2 fuel, 4.0 wt% U-235",
+      "volume_cm3": 224636.0389784249
+    },
+    {
+      "id": "2",
+      "name": "UO2 + 4.0 wt% Gd2O3 burnable absorber",
+      "volume_cm3": 14039.752436151557
+    }
+  ]
+}

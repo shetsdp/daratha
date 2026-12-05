@@ -6,9 +6,8 @@
     <nuclide name="U235" ao="0.040490680355008565"/>
     <nuclide name="U238" ao="0.9589619414796623"/>
     <nuclide name="U236" ao="0.00018546676434767764"/>
-    <nuclide name="O16" ao="1.9952412"/>
+    <nuclide name="O16" ao="1.999242"/>
     <nuclide name="O17" ao="0.000758"/>
-    <nuclide name="O18" ao="0.0040008"/>
   </material>
   <material id="2" name="UO2 + 4.0 wt% Gd2O3 burnable absorber" depletable="true" temperature="575.65">
     <density value="10.0" units="g/cm3"/>
@@ -23,9 +22,8 @@
     <nuclide name="Gd157" wo="0.005418613254597571"/>
     <nuclide name="Gd158" wo="0.008655348645479259"/>
     <nuclide name="Gd160" wo="0.007713591718745066"/>
-    <nuclide name="O16" wo="0.11876570643036521"/>
-    <nuclide name="O17" wo="4.795232529747405e-05"/>
-    <nuclide name="O18" wo="0.00026798642542999327"/>
+    <nuclide name="O16" wo="0.11903368083633221"/>
+    <nuclide name="O17" wo="4.7964344760473456e-05"/>
   </material>
   <material id="3" name="He gap gas" temperature="575.65">
     <density value="0.0015" units="g/cm3"/>
@@ -57,26 +55,23 @@
     <nuclide name="Cr52" ao="0.00083789"/>
     <nuclide name="Cr53" ao="9.501e-05"/>
     <nuclide name="Cr54" ao="2.3650000000000002e-05"/>
-    <nuclide name="O16" ao="0.0009976206"/>
+    <nuclide name="O16" ao="0.000999621"/>
     <nuclide name="O17" ao="3.79e-07"/>
-    <nuclide name="O18" ao="2.0004e-06"/>
   </material>
   <material id="5" name="Light water, 0 ppm B" temperature="575.65">
     <density value="0.72" units="g/cm3"/>
     <nuclide name="H1" ao="1.99968852"/>
     <nuclide name="H2" ao="0.00031148"/>
-    <nuclide name="O16" ao="0.9976206"/>
+    <nuclide name="O16" ao="0.999621"/>
     <nuclide name="O17" ao="0.000379"/>
-    <nuclide name="O18" ao="0.0020004"/>
     <sab name="c_H_in_H2O"/>
   </material>
   <material id="6" name="Guide tube water (unrodded)" temperature="575.65">
     <density value="0.72" units="g/cm3"/>
     <nuclide name="H1" ao="1.99968852"/>
     <nuclide name="H2" ao="0.00031148"/>
-    <nuclide name="O16" ao="0.9976206"/>
+    <nuclide name="O16" ao="0.999621"/>
     <nuclide name="O17" ao="0.000379"/>
-    <nuclide name="O18" ao="0.0020004"/>
     <sab name="c_H_in_H2O"/>
   </material>
   <material id="8" name="SS304 (core barrel / RPV)">

@@ -34,6 +34,8 @@ Notes
 import argparse
 import glob
 import os
+import sys
+import pandas as pd
 
 import numpy as np
 import openmc
@@ -87,9 +89,14 @@ if model.settings.inactive >= model.settings.batches:
 # 2. Mesh tallies
 # ---------------------------------------------------------------------------
 hw = model.core_half_width                       # 39.6 cm
+
+#hw = model.rpv_od_cm / 2.0
+
 z_half = model.ACTIVE_LENGTH_CM / 2.0            # 55 cm
 z_ext = z_half + model.AXIAL_REFLECTOR_CM        # 85 cm (incl. axial reflector)
 n = args.mesh_n
+
+
 
 # 2D radial mesh: whole core, one axial bin spanning the active length
 mesh_xy = openmc.RegularMesh(name="core_xy")
@@ -163,6 +170,7 @@ tg = sp.get_tally(name="flux_xy_groups")
 tk = sp.get_tally(name="kappa_fission_xy")
 ta = sp.get_tally(name="axial")
 
+
 # Mesh bin ordering: x varies fastest, then y, then z -> reshape (nz, ny, nx).
 def xy(vec):
     return np.asarray(vec).reshape(1, n, n)[0]
@@ -180,6 +188,7 @@ print(f"Source rate for {POWER_W/1e6:.1f} MWt: {src_rate:.3e} n/s")
 flux_tot = xy(tf.mean.ravel()) / cell_vol_xy * src_rate
 flux_tot_sd = xy(tf.std_dev.ravel()) / cell_vol_xy * src_rate
 
+ 
 # --- Group flux maps ---------------------------------------------------------
 ng = len(ENERGY_LABELS)
 g_mean = tg.mean.reshape(n * n, ng)

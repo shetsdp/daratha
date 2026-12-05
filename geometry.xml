@@ -12,13 +12,15 @@
   <cell id="10" name="gt_tube_wall" material="4" region="4 -5" universe="3"/>
   <cell id="11" name="gt_moderator" material="5" region="5" universe="3"/>
   <cell id="17" name="assembly_rod0_gd1_interior" fill="5" region="8 -9 10 -11" universe="6"/>
-  <cell id="19" name="core_lattice_region" fill="9" region="16 -17 18 -19 26 -27" universe="10"/>
-  <cell id="20" name="inner_radial_reflector" material="5" region="(-16 | 17 | -18 | 19) -20 26 -27" universe="10"/>
-  <cell id="21" name="bottom_axial_reflector" material="5" region="-20 24 -26" universe="10"/>
-  <cell id="22" name="top_axial_reflector" material="5" region="-20 27 -25" universe="10"/>
-  <cell id="23" name="core_barrel" material="8" region="20 -21 24 -25" universe="10"/>
-  <cell id="24" name="downcomer" material="5" region="21 -22 24 -25" universe="10"/>
-  <cell id="25" name="rpv_wall" material="8" region="22 -23 24 -25" universe="10"/>
+  <cell id="19" name="core_lattice_region" fill="9" region="16 -17 18 -19 27 -28" universe="10"/>
+  <cell id="20" name="inner_radial_reflector" material="5" region="(-16 | 17 | -18 | 19) -20 27 -28" universe="10"/>
+  <cell id="21" name="bottom_axial_reflector" material="5" region="-20 25 -27" universe="10"/>
+  <cell id="22" name="top_axial_reflector" material="5" region="-20 28 -26" universe="10"/>
+  <cell id="23" name="core_barrel" material="8" region="20 -21 25 -26" universe="10"/>
+  <cell id="24" name="downcomer" material="5" region="21 -22 25 -26" universe="10"/>
+  <cell id="25" name="rpv_wall" material="8" region="22 -23 25 -26" universe="10"/>
+  <cell id="26" name="inside_sphere" material="void" region="-24 (-25 | 26 | 23)" universe="10"/>
+  <cell id="27" name="outside_sphere" material="void" region="24" universe="10"/>
   <lattice id="5" name="assembly_rod0_gd1_lattice">
     <pitch>1.32 1.32</pitch>
     <dimension>15 15</dimension>
@@ -66,9 +68,10 @@
   <surface id="20" type="z-cylinder" coeffs="0.0 0.0 57.49999999999999"/>
   <surface id="21" type="z-cylinder" coeffs="0.0 0.0 60.49999999999999"/>
   <surface id="22" type="z-cylinder" coeffs="0.0 0.0 75.0"/>
-  <surface id="23" type="z-cylinder" boundary="vacuum" coeffs="0.0 0.0 82.0"/>
-  <surface id="24" type="z-plane" boundary="vacuum" coeffs="-85.0"/>
-  <surface id="25" type="z-plane" boundary="vacuum" coeffs="85.0"/>
-  <surface id="26" type="z-plane" coeffs="-55.0"/>
-  <surface id="27" type="z-plane" coeffs="55.0"/>
+  <surface id="23" type="z-cylinder" coeffs="0.0 0.0 82.0"/>
+  <surface id="24" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 164.0"/>
+  <surface id="25" type="z-plane" coeffs="-85.0"/>
+  <surface id="26" type="z-plane" coeffs="85.0"/>
+  <surface id="27" type="z-plane" coeffs="-55.0"/>
+  <surface id="28" type="z-plane" coeffs="55.0"/>
 </geometry>

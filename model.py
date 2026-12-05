@@ -315,10 +315,12 @@ rpv_od_cm    = rpv_id_cm + 2 * RPV_WALL_THK_CM
 barrel_inner_cyl = openmc.ZCylinder(r=barrel_id_cm / 2.0)
 barrel_outer_cyl = openmc.ZCylinder(r=barrel_od_cm / 2.0)
 rpv_inner_cyl    = openmc.ZCylinder(r=rpv_id_cm / 2.0)
-rpv_outer_cyl    = openmc.ZCylinder(r=rpv_od_cm / 2.0, boundary_type="vacuum")
+rpv_outer_cyl    = openmc.ZCylinder(r=rpv_od_cm / 2.0)
 
-z_bottom = openmc.ZPlane(z0=-(ACTIVE_LENGTH_CM / 2.0 + AXIAL_REFLECTOR_CM), boundary_type="vacuum")
-z_top    = openmc.ZPlane(z0=+(ACTIVE_LENGTH_CM / 2.0 + AXIAL_REFLECTOR_CM), boundary_type="vacuum")
+sph = openmc.Sphere(r=rpv_od_cm, boundary_type="vacuum")
+
+z_bottom = openmc.ZPlane(z0=-(ACTIVE_LENGTH_CM / 2.0 + AXIAL_REFLECTOR_CM))
+z_top    = openmc.ZPlane(z0=+(ACTIVE_LENGTH_CM / 2.0 + AXIAL_REFLECTOR_CM))
 z_active_bottom = openmc.ZPlane(z0=-ACTIVE_LENGTH_CM / 2.0)
 z_active_top    = openmc.ZPlane(z0=+ACTIVE_LENGTH_CM / 2.0)
 
@@ -351,9 +353,14 @@ rpv_wall_cell = openmc.Cell(
     region=+rpv_inner_cyl & -rpv_outer_cyl & +z_bottom & -z_top,
 )
 
+rrgn1 = -sph & (-z_bottom | +z_top | +rpv_outer_cyl)
+
+in_sph = openmc.Cell(name="inside_sphere", fill=None, region=rrgn1)
+out_sph = openmc.Cell(name="outside_sphere", fill=None, region=+sph)
+
 root_universe = openmc.Universe(name="root", cells=[
     core_cell, inner_reflector_cell, bottom_reflector_cell, top_reflector_cell,
-    barrel_cell, downcomer_cell, rpv_wall_cell,
+    barrel_cell, downcomer_cell, rpv_wall_cell, in_sph, out_sph
 ])
 geometry = openmc.Geometry(root_universe)
 
@@ -364,14 +371,14 @@ geometry = openmc.Geometry(root_universe)
 settings = openmc.Settings()
 settings.run_mode = "eigenvalue"
 settings.particles = 10000
-settings.batches = 150
-settings.inactive = 30
+settings.batches = 15
+settings.inactive = 3
 settings.temperature = {"method": "interpolation"}
 
 lower_left  = (-core_half_width, -core_half_width, -ACTIVE_LENGTH_CM / 2.0)
 upper_right = (core_half_width, core_half_width, ACTIVE_LENGTH_CM / 2.0)
 settings.source = openmc.IndependentSource(
-    space=openmc.stats.Box(lower_left, upper_right, only_fissionable=True)
+    space=openmc.stats.Box(lower_left, upper_right), constraints={'fissionable': True}
 )
 
 # ---------------------------------------------------------------------------
