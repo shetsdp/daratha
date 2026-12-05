@@ -218,3 +218,7 @@ document, restricted circulation.
 | With burnable poison No RCCA inserted | 1.05791 +/- 0.00083 |
 | No burnable poison with RCCA inserted | 0.89588 +/- 0.00085 |
 | With burnale poison with RCCA inserted | 0.80922 +/- 0.00075 |
+
+## The depletion calculations 
+
+Check `Depletion Run Results.pdf`
